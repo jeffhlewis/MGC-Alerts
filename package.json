@@ -1,0 +1,22 @@
+{
+  "name": "mgc-alerts",
+  "version": "1.0.0",
+  "description": "QR-code station issue reporter for the Midwest Gaming Classic retro game museum. A Cloudflare Worker that turns a station QR scan into a Discord alert.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "generate-qr": "node scripts/generate-qr.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "typescript": "^5.7.3",
+    "wrangler": "^3.101.0"
+  },
+  "dependencies": {
+    "pdfkit": "^0.15.2",
+    "qrcode": "^1.5.4"
+  }
+}

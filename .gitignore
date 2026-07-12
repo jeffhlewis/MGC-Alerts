@@ -216,3 +216,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node / Cloudflare Workers
+node_modules/
+.wrangler/
+npm-debug.log*
+# Generated QR output
+*.pdf
+station-qrcodes.pdf

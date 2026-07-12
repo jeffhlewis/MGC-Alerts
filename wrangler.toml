@@ -1,0 +1,37 @@
+# Cloudflare Worker configuration for MGC-Alerts.
+# See SETUP.md for how to fill in the values marked REPLACE_ME.
+
+name = "mgc-alerts"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# Non-secret configuration. DISCORD_WEBHOOK_URL is a *secret* — set it with
+#   wrangler secret put DISCORD_WEBHOOK_URL
+# and do NOT put it here.
+[vars]
+# The Discord role to @mention on every alert (Server Settings → Roles → Copy ID,
+# with Developer Mode on). Just the numeric ID, no <@& > wrapper.
+DISCORD_ROLE_ID = "REPLACE_ME_ROLE_ID"
+
+# The "Publish to web" CSV URL of the Google Sheet (File → Share → Publish to web
+# → CSV). See SETUP.md.
+SHEET_CSV_URL = "REPLACE_ME_SHEET_CSV_URL"
+
+# KV namespace used for per-station cooldowns and per-IP rate limiting.
+# Create it with:  wrangler kv namespace create RATE_KV
+# then paste the returned id below.
+[[kv_namespaces]]
+binding = "RATE_KV"
+id = "REPLACE_ME_KV_NAMESPACE_ID"
+
+# Custom-domain route so QR codes point at a stable subdomain, e.g.
+# report.yourdomain.com. Uncomment and fill in after adding the domain to
+# Cloudflare (see SETUP.md). The QR URLs printed by scripts/generate-qr.mjs must
+# match whatever host you configure here.
+# routes = [
+#   { pattern = "report.yourdomain.com", custom_domain = true }
+# ]
+
+# Free tier is plenty for a convention weekend.
+[observability]
+enabled = true
