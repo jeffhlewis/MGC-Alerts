@@ -13,6 +13,7 @@ logging.basicConfig(level=logging.INFO)
 DISCORD_WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
 RATE_LIMIT_SECONDS = int(os.environ.get("RATE_LIMIT_SECONDS", "60"))
 EMBED_COLOR = 0xE74C3C  # Discord embed sidebar color (red)
+BOT_USERNAME = "MuseumBot"
 
 MAX_ID_LEN = 32
 MAX_CONSOLE_LEN = 100
@@ -36,6 +37,7 @@ def _within_cooldown(station_id: str) -> bool:
 
 def _build_payload(station_id: str, console: str, game: str) -> dict:
     return {
+        "username": BOT_USERNAME,
         "content": "@here",
         "allowed_mentions": {"parse": ["everyone"]},
         "embeds": [
