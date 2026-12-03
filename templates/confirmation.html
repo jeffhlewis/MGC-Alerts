@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MGC Alert</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --ok: #22c55e;
+      --error: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      max-width: 28rem;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .icon {
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+    }
+    .icon.ok { color: var(--ok); }
+    .icon.error { color: var(--error); }
+    h1 {
+      font-size: 1.4rem;
+      margin: 0 0 0.5rem;
+    }
+    p.message {
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+      line-height: 1.5;
+    }
+    dl {
+      text-align: left;
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin: 0;
+    }
+    dt {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+    dt:first-child { margin-top: 0; }
+    dd {
+      margin: 0.15rem 0 0;
+      font-weight: 600;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    {% if status == "ok" %}
+      <div class="icon ok">✅</div>
+      <h1>Alert sent</h1>
+    {% else %}
+      <div class="icon error">⚠️</div>
+      <h1>Something went wrong</h1>
+    {% endif %}
+    <p class="message">{{ message }}</p>
+    {% if station_id %}
+      <dl>
+        <dt>Station</dt><dd>{{ station_id }}</dd>
+        <dt>Console</dt><dd>{{ console }}</dd>
+        <dt>Game</dt><dd>{{ game }}</dd>
+      </dl>
+    {% endif %}
+  </main>
+</body>
+</html>
